@@ -1,67 +1,318 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our Journey ♡</title>
-<style>
-:root{--bg:#f7f2ea;--paper:#fffdf9;--ink:#51483f;--muted:#8b8074;--line:#e8dfd3;--accent:#a88768;--soft:#eee5d9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}
-header{padding:42px 20px 28px;text-align:center;background:linear-gradient(135deg,#eee4d7,#faf7f1)}
-header .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--muted)}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,6vw,48px);margin:8px 0}header p{margin:0;color:var(--muted)}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px 12px}
-nav button,.action{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 18px;cursor:pointer;font:inherit}
-nav button.active,.action.primary{background:var(--accent);color:white;border-color:var(--accent)}
-main{max-width:980px;margin:0 auto;padding:8px 18px 60px}.panel{display:none}.panel.active{display:block}
-h2{font-weight:500;font-size:25px;margin:18px 0 5px}.intro{color:var(--muted);margin:0 0 22px}
-.hero{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;margin:18px 0 22px}
-.hero .tag{font-size:12px;letter-spacing:.12em;color:var(--accent)}.hero h3{font-size:24px;font-weight:500;margin:5px 0}.meta{color:var(--muted);font-size:14px}
-.days{display:grid;gap:14px}.day{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.dayhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.date{font-family:Georgia,serif;font-size:22px;color:var(--accent)}.day h3{font-size:17px;font-weight:600;margin:0}.day p{margin:8px 0 0;color:#6f655b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}.tile h3{font-weight:500;margin:0 0 6px}.tile p{color:var(--muted);font-size:14px;margin:0}
-.empty{padding:35px;text-align:center;border:1px dashed #d8cbbb;border-radius:18px;color:var(--muted);background:#fbf8f3}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:560px){header{padding-top:32px}.hero{padding:20px}.day{padding:16px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我們的雙人旅遊任務板 ✈️</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --card: #FFFFFF;
+      --primary: #E07A5F;
+      --primary-light: #FCECE8;
+      --secondary: #3D405B;
+      --accent: #81B29A;
+      --accent-light: #EAF4EF;
+      --text: #2B2D42;
+      --muted: #7D8597;
+      --border: #EAE2D6;
+      --shadow: 0 4px 14px rgba(61, 64, 91, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--secondary); display: flex; align-items: center; gap: 6px; }
+    .user-switch {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .user-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .user-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(224, 122, 95, 0.35);
+    }
+
+    /* Container */
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+
+    /* Stats Banner */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--card);
+      padding: 12px 10px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .stat-num { font-size: 20px; font-weight: 800; color: var(--primary); display: block; }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+    }
+    .section-title { font-size: 16px; font-weight: 800; color: var(--secondary); margin: 0; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--primary-light); color: var(--primary); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--secondary); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+
+    /* Todo / Prep Board */
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 10px;
+    }
+    .todo-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .todo-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+    .todo-check {
+      width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer;
+    }
+    .todo-text { font-size: 14px; font-weight: 600; }
+    .todo-text.done { text-decoration: line-through; color: var(--muted); }
+    .badge {
+      font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-unclaimed { background: #FFF3CD; color: #856404; }
+    .badge-a { background: #FCECE8; color: #D65A31; }
+    .badge-b { background: #E3F2FD; color: #1976D2; }
+
+    /* Day Timeline */
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .day-tag {
+      background: var(--secondary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .day-date { font-weight: 800; font-size: 15px; color: var(--secondary); margin-left: 8px; }
+    .timeline-step {
+      position: relative;
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      margin-bottom: 12px;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+    .timeline-step:last-child { margin-bottom: 0; }
+    .link-pill {
+      display: inline-block;
+      margin-top: 6px;
+      margin-right: 6px;
+      font-size: 12px;
+      background: var(--accent-light);
+      color: #2D6A4F;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Memory & Inspiration Cards */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .tag { background: var(--bg); border: 1px solid var(--border); font-size: 12px; padding: 3px 9px; border-radius: 8px; color: var(--secondary); font-weight: 600; }
+    .memory-block { background: var(--bg); padding: 10px 12px; border-radius: 12px; margin-top: 8px; font-size: 13px; }
+    .memory-label { font-weight: 800; color: var(--primary); font-size: 12px; display: block; margin-bottom: 2px; }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 14px;
+      z-index: 60;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 20px; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 680px;
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--secondary); }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+    }
+    textarea.form-control { min-height: 100px; resize: vertical; }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
 </head>
 <body>
-<header><div class="eyebrow">A LITTLE JOURNAL OF US</div><h1>Our Journey ♡</h1><p>把一起走過的風景，收藏成回憶。</p></header>
-<nav aria-label="主要分類">
-<button class="active" data-tab="plan">規劃中的旅行</button>
-<button data-tab="memories">旅行回憶</button>
-<button data-tab="ideas">未來旅行靈感</button>
-</nav>
-<main>
-<section id="plan" class="panel active">
-<h2>規劃中的旅行</h2><p class="intro">下一站，一起去看看世界。</p>
-<div class="hero"><div class="tag">UPCOMING TRIP · JAPAN</div><h3>富士山賞櫻・東京</h3><div class="meta">2027.04.08 – 04.12　｜　東京・富士山・河口湖</div></div>
-<div class="days">
-<article class="day"><div class="dayhead"><span class="date">04.08</span><h3>東京市區</h3></div><p>成田機場 → 新宿 → 澀谷</p></article>
-<article class="day"><div class="dayhead"><span class="date">04.09</span><h3>富士山・下吉田・河口湖</h3></div><p>下吉田、新倉山五重塔、富士吉田商店街、河口湖、大石公園。</p></article>
-<article class="day"><div class="dayhead"><span class="date">04.10</span><h3>河口湖周邊</h3></div><p>天上山纜車、兔子神社、富士急樂園。</p></article>
-<article class="day"><div class="dayhead"><span class="date">04.11</span><h3>河口湖 → 東京</h3></div><p>河口湖單車、音樂之森、長崎公園、大石公園 → 新宿 → 秋葉原。</p></article>
-<article class="day"><div class="dayhead"><span class="date">04.12</span><h3>返程</h3></div><p>上野恩賜公園 → 成田機場。</p></article>
-</div>
-<p class="meta" style="margin-top:18px">此頁先放入目前對話中整理出的行程摘要；交通班次、住宿與預訂細節尚未匯入。</p>
-</section>
-<section id="memories" class="panel"><h2>旅行回憶</h2><p class="intro">把已經一起走過的地方，慢慢收進來。</p><div class="empty">還沒有新增旅行回憶。等你準備好照片與旅程資料，再把它們收藏在這裡 ♡</div></section>
-<section id="ideas" class="panel"><h2>未來旅行靈感</h2><p class="intro">留給下一次出發的想像。</p><div class="grid">
-<div class="tile"><h3>京都・日本</h3><p>古都散步、寺院庭園與四季風景。</p></div>
-<div class="tile"><h3>沖繩・日本</h3><p>海景、自駕與悠閒度假。</p></div>
-<div class="tile"><h3>瑞士</h3><p>山景列車、湖泊與阿爾卑斯風光。</p></div>
-<div class="tile"><h3>首爾・韓國</h3><p>城市散策、美食與咖啡店。</p></div>
-</div></section>
-</main>
-<footer>Made with love, for our little adventures ♡</footer>
-<script>
-document.querySelectorAll('nav button[data-tab]').forEach(button=>{
- button.addEventListener('click',()=>{
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  button.classList.add('active');
-  const target=document.getElementById(button.dataset.tab);
-  if(target) target.classList.add('active');
- });
-});
-</script>
-</body></html>
+
+<header>
+  <div class="brand">✈️ 雙人旅遊任務板</div>
+  <div class="user-switch">
+    <button class="user-btn active" id="btnUserA" onclick="switchUser('A')">👩 旅伴 A</button>
+    <button class="user-btn" id="btnUserB" onclick="switchUser('B')">👨 旅伴 B</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== 頁面 1：規劃中 ==================== -->
+  <div id="page-plan" class="page active">
+    <div class="stats-bar">
+      <div class="stat-box">
+        <span class="stat-num" id="stat-days">5</span>
+        <span class="stat-label">行程天數</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-unclaimed">0</span>
+        <span class="stat-label">待認領行前</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-done">0</span>
+        <span class="stat-label">已完成準備</span>
+      </div>
+    </div>
+
+    <!-- 行前準備認領板 -->
+    <div class="section-header">
+      <h2 class="section-title">🎒 行前分工認領池</h2>
+      <button class="btn btn-soft btn-sm" onclick="openTodoModal()">＋ 新增準備</button>
+    </div>
+    <div class="card" id="todo-list"></div>
+
+    <!-- 行程表區 -->
+    <div class="section-header">
+      <h2 class="section-title" id="current-trip-title">🗻 東京・河口湖五天四夜</h2>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="openExcelModal()">📋 貼上 Excel</button>
+        <button class="btn btn-primary btn-sm" onclick="openDayModal()">＋ 加一天</button>
+      </div>
+    </div>
+    <div id="itinerary-list"></div>
+
+    <!-- 同步與備份區 -->
+    <div class="card" style="margin-top:20px; background:#FFFDF9;">
+      <div style="font-weight:800; font-size:14px; margin-bottom:6px;">🔄 雙人手機同步 / 備份</div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        修改後可點擊「複製同步碼」傳給另一半，對方貼上即可更新最新行程與分工狀態。
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="exportData()">📤 複製同步碼</button>
+        <button class="btn btn-outline btn-sm" onclick="importData()">📥 貼上同步碼</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDefault()">↺ 還原預設行程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 頁面 2：去過的地方 ==================== -->
